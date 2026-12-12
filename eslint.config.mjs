@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Installed agent skills (UI/UX Pro Max) — not app code.
+    ".claude/**",
   ]),
 ]);
 
