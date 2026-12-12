@@ -3,12 +3,13 @@
 import { Fragment } from "react";
 import { motion } from "motion/react";
 import { qualities } from "@/lib/content";
+import { FULL_MOTION, fadeInView } from "@/lib/motion";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
 import { Container, SectionLabel } from "@/components/ui/primitives";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-/** Outlined word that fills from left to right when it enters view. */
+/** Outlined word that fills on entering view: left to right in "full", a fade in "basic". */
 function FillWord({ word, index }: { word: string; index: number }) {
   return (
     <span className="relative inline-block whitespace-nowrap">
@@ -16,10 +17,14 @@ function FillWord({ word, index }: { word: string; index: number }) {
       <motion.span
         aria-hidden
         className="absolute inset-0 text-ink"
-        initial={{ clipPath: "inset(0 100% 0 0)" }}
-        whileInView={{ clipPath: "inset(0 0% 0 0)" }}
-        viewport={{ once: true, margin: "0px 0px -25% 0px" }}
-        transition={{ duration: 1.1, ease: EASE, delay: index * 0.12 }}
+        {...(FULL_MOTION
+          ? {
+              initial: { clipPath: "inset(0 100% 0 0)" },
+              whileInView: { clipPath: "inset(0 0% 0 0)" },
+              viewport: { once: true, margin: "0px 0px -25% 0px" },
+              transition: { duration: 1.1, ease: EASE, delay: index * 0.12 },
+            }
+          : fadeInView)}
       >
         {word}
       </motion.span>
@@ -72,7 +77,7 @@ export function Qualities() {
             <StaggerItem
               as="li"
               key={q.word}
-              className="group rounded-[3px] py-7 transition-colors duration-500 hover:bg-frost sm:px-5"
+              className="group rounded-[3px] py-7 transition-colors duration-300 hover:bg-frost motion-full:duration-500 sm:px-5"
             >
               <span className="font-mono text-xs text-sky-deep">Q—0{i + 1}</span>
               <h3 className="mt-4 font-display text-xl font-semibold tracking-[-0.02em]">{q.word}</h3>

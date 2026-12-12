@@ -58,10 +58,10 @@ export function WhyChooseUs() {
                 as="li"
                 key={r.title}
                 delay={0.05 * i}
-                className="group flex flex-col rounded-md border border-white/10 bg-white/4 p-7 backdrop-blur-md transition-[border-color,background-color,transform] duration-500 hover:-translate-y-1 hover:border-cyan/60 hover:bg-white/7 md:p-8"
+                className="group flex flex-col rounded-md border border-white/10 bg-white/4 p-7 backdrop-blur-md transition-[border-color,background-color,transform] duration-300 hover:border-cyan/60 hover:bg-white/7 motion-full:duration-500 motion-full:hover:-translate-y-1 md:p-8"
               >
                 <div className="flex items-center justify-between">
-                  <span className="flex size-12 items-center justify-center rounded-full border border-white/15 text-cyan transition-[background-color,color,border-color] duration-500 group-hover:border-cyan group-hover:bg-cyan group-hover:text-ink">
+                  <span className="flex size-12 items-center justify-center rounded-full border border-white/15 text-cyan transition-[background-color,color,border-color] duration-300 motion-full:duration-500 group-hover:border-cyan group-hover:bg-cyan group-hover:text-ink">
                     <Icon aria-hidden className="size-5" strokeWidth={1.6} />
                   </span>
                   <span className="font-mono text-sm text-cyan">0{i + 1}</span>

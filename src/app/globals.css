@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Applies only when MOTION is "full" in src/lib/motion.ts */
+@custom-variant motion-full (&:where([data-motion="full"] *));
+
 /* ------------------------------------------------------------------
    Signature Spares — design tokens
    Palette: sunshine #FFDE42 · sky #53CBF3 · cobalt #5478FF · royal #111FA2.
@@ -27,6 +30,12 @@
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
+  }
+
+  /* Basic motion: native scrolling; anchors stop below the fixed header. */
+  html[data-motion="basic"] {
+    scroll-behavior: smooth;
+    scroll-padding-top: 72px;
   }
 
   body {
@@ -103,7 +112,7 @@
   }
 }
 
-/* Lenis smooth scroll */
+/* Lenis smooth scroll (only active when MOTION is "full") */
 html.lenis,
 html.lenis body {
   height: auto;

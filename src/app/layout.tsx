@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Inter_Tight, JetBrains_Mono } from "next/font/google";
 import { SmoothScroll } from "@/components/ui/SmoothScroll";
 import { site } from "@/lib/content";
+import { FULL_MOTION, MOTION } from "@/lib/motion";
 import "./globals.css";
 
 const bricolage = Bricolage_Grotesque({
@@ -36,6 +37,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-motion={MOTION}
+      data-scroll-behavior={FULL_MOTION ? undefined : "smooth"}
       className={`${bricolage.variable} ${interTight.variable} ${jetbrains.variable} antialiased`}
     >
       {/* Browser extensions (e.g. Grammarly) add attributes to <body> before hydration. */}

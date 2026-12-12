@@ -53,7 +53,7 @@ export function ButtonIcon({ icon = true }: { icon?: boolean | ReactNode }) {
     return (
       <ArrowUpRight
         aria-hidden
-        className="size-4 transition-transform duration-300 ease-out-expo group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+        className="size-4 transition-transform duration-300 ease-out-expo motion-full:group-hover/btn:translate-x-0.5 motion-full:group-hover/btn:-translate-y-0.5"
       />
     );
   }
@@ -81,7 +81,7 @@ export type { ButtonVariant };
 export function UnderlineLink({ className = "", children, ...props }: ComponentPropsWithoutRef<"a">) {
   return (
     <a
-      className={`relative inline-flex items-center gap-1.5 after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-current after:transition-transform after:duration-500 after:ease-out-expo hover:after:origin-left hover:after:scale-x-100 ${className}`}
+      className={`relative inline-flex items-center gap-1.5 after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-current after:transition-transform after:duration-200 after:ease-out-expo motion-full:after:duration-500 hover:after:origin-left hover:after:scale-x-100 ${className}`}
       {...props}
     >
       {children}

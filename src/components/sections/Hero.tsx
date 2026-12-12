@@ -15,6 +15,7 @@ import { useCallback, useRef, useState, type KeyboardEvent } from "react";
 import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 import { heroSlides, site } from "@/lib/content";
 import { images } from "@/lib/images";
+import { FULL_MOTION } from "@/lib/motion";
 import { Button, Container } from "@/components/ui/primitives";
 
 /** Time each slide stays on screen while autoplaying. */
@@ -22,12 +23,15 @@ const SLIDE_MS = 7000;
 const EASE = [0.22, 1, 0.36, 1] as const;
 const WIPE = [0.76, 0, 0.24, 1] as const;
 const WIPE_S = 1.3;
+const FADE_S = 0.6;
 
 const isExternal = (href: string) => href.startsWith("http");
 
+/* Each layer has its "full" variants, then a `basic…` counterpart that only fades. */
+
 /* ── Photo layer: the incoming slide wipes across the outgoing one ── */
 
-const wipe: Variants = {
+const fullWipe: Variants = {
   enter: (dir: number) => ({
     clipPath:
       dir === 0
@@ -45,7 +49,19 @@ const wipe: Variants = {
   exit: { zIndex: 1, transition: { duration: WIPE_S } },
 };
 
-const drift: Variants = {
+/** The incoming slide fades in over the outgoing one, which stays put underneath. */
+const basicWipe: Variants = {
+  enter: { opacity: 0, zIndex: 2 },
+  center: { opacity: 1, zIndex: 2, transition: { duration: FADE_S, ease: "easeInOut" } },
+  // Held at full opacity until the new photo covers it, so no dark frame shows between slides.
+  exit: {
+    zIndex: 1,
+    opacity: 0,
+    transition: { zIndex: { duration: 0 }, opacity: { duration: 0.01, delay: FADE_S } },
+  },
+};
+
+const fullDrift: Variants = {
   enter: { scale: 1.16, x: "0%" },
   center: {
     scale: 1,
@@ -61,21 +77,36 @@ const drift: Variants = {
 
 /* ── Copy layer ── */
 
-const copy: Variants = {
+const fullCopy: Variants = {
   enter: {},
   center: { transition: { staggerChildren: 0.08, delayChildren: 0.25 } },
   exit: { opacity: 0, y: -16, transition: { duration: 0.35, ease: EASE } },
 };
 
-const rise: Variants = {
+const basicCopy: Variants = {
+  enter: { opacity: 0 },
+  center: { opacity: 1, transition: { duration: 0.4, ease: "easeOut" } },
+  exit: { opacity: 0, transition: { duration: 0.2, ease: "easeOut" } },
+};
+
+const fullRise: Variants = {
   enter: { opacity: 0, y: 18 },
   center: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE } },
 };
 
-const line: Variants = {
+const fullLine: Variants = {
   enter: { y: "108%" },
   center: { y: "0%", transition: { duration: 1, ease: EASE } },
 };
+
+/** In "basic" these layers don't move on their own; their parent fades them. */
+const still: Variants = {};
+
+const wipe = FULL_MOTION ? fullWipe : basicWipe;
+const drift = FULL_MOTION ? fullDrift : still;
+const copy = FULL_MOTION ? fullCopy : basicCopy;
+const rise = FULL_MOTION ? fullRise : still;
+const line = FULL_MOTION ? fullLine : still;
 
 export function Hero() {
   const [[index, dir], setSlide] = useState<[number, number]>([0, 0]);
@@ -281,9 +312,9 @@ export function Hero() {
             }`}
           >
             {d < 0 ? (
-              <ArrowLeft aria-hidden className="size-5 transition-transform duration-300 group-hover/arrow:-translate-x-0.5" />
+              <ArrowLeft aria-hidden className="size-5 transition-transform duration-300 motion-full:group-hover/arrow:-translate-x-0.5" />
             ) : (
-              <ArrowRight aria-hidden className="size-5 transition-transform duration-300 group-hover/arrow:translate-x-0.5" />
+              <ArrowRight aria-hidden className="size-5 transition-transform duration-300 motion-full:group-hover/arrow:translate-x-0.5" />
             )}
           </button>
         ))}

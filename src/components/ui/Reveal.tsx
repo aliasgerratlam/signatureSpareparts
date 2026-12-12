@@ -2,6 +2,7 @@
 
 import { motion, type Variants } from "motion/react";
 import type { ReactNode } from "react";
+import { FULL_MOTION, fadeInView } from "@/lib/motion";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -13,16 +14,20 @@ type RevealProps = {
   as?: "div" | "li" | "p" | "span";
 };
 
-/** Fade + rise into view, once. */
+/** Enter view once: fade + rise in "full", a plain fade (no delay) in "basic". */
 export function Reveal({ children, className, delay = 0, y = 24, as = "div" }: RevealProps) {
   const Tag = motion[as];
   return (
     <Tag
       className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -12% 0px" }}
-      transition={{ duration: 0.8, ease: EASE, delay }}
+      {...(FULL_MOTION
+        ? {
+            initial: { opacity: 0, y },
+            whileInView: { opacity: 1, y: 0 },
+            viewport: { once: true, margin: "0px 0px -12% 0px" },
+            transition: { duration: 0.8, ease: EASE, delay },
+          }
+        : fadeInView)}
     >
       {children}
     </Tag>
@@ -31,15 +36,20 @@ export function Reveal({ children, className, delay = 0, y = 24, as = "div" }: R
 
 const group: Variants = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.09 } },
+  show: FULL_MOTION ? { transition: { staggerChildren: 0.09 } } : {},
 };
 
-export const staggerItem: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.75, ease: EASE } },
-};
+export const staggerItem: Variants = FULL_MOTION
+  ? {
+      hidden: { opacity: 0, y: 24 },
+      show: { opacity: 1, y: 0, transition: { duration: 0.75, ease: EASE } },
+    }
+  : {
+      hidden: { opacity: 0 },
+      show: { opacity: 1, transition: { duration: 0.5, ease: "easeOut" } },
+    };
 
-/** Parent that staggers `StaggerItem` children as they enter view. */
+/** Parent that reveals `StaggerItem` children on entering view: one by one in "full", together in "basic". */
 export function Stagger({
   children,
   className,

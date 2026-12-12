@@ -5,11 +5,13 @@ import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import { lineage } from "@/lib/content";
 import { images } from "@/lib/images";
+import { FULL_MOTION, fadeInView } from "@/lib/motion";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button, Container, SectionLabel } from "@/components/ui/primitives";
 
 export function About() {
   const ref = useRef<HTMLDivElement>(null);
+  // Parallax, used in "full" only. "basic" fades the pair in and leaves it still.
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const backY = useTransform(scrollYProgress, [0, 1], ["8%", "-8%"]);
   const frontY = useTransform(scrollYProgress, [0, 1], ["18%", "-18%"]);
@@ -20,9 +22,9 @@ export function About() {
         {/* Images */}
         {/* Hidden on phones (below md); lazy-loaded images inside are then never fetched. */}
         <div ref={ref} className="relative order-2 hidden md:block lg:order-1 lg:col-span-6">
-          <div className="relative grid grid-cols-12">
+          <motion.div className="relative grid grid-cols-12" {...(FULL_MOTION ? {} : fadeInView)}>
             <motion.div
-              style={{ y: backY }}
+              style={FULL_MOTION ? { y: backY } : undefined}
               className="relative col-span-9 aspect-[3/4] overflow-hidden rounded-[3px] bg-frost"
             >
               <Image
@@ -35,7 +37,7 @@ export function About() {
               />
             </motion.div>
             <motion.div
-              style={{ y: frontY }}
+              style={FULL_MOTION ? { y: frontY } : undefined}
               className="relative col-span-6 col-start-7 -mt-[42%] aspect-[4/5] overflow-hidden rounded-[3px] border-[6px] border-glacier bg-frost"
             >
               <Image
@@ -47,7 +49,7 @@ export function About() {
                 className="object-cover"
               />
             </motion.div>
-          </div>
+          </motion.div>
         </div>
 
         {/* Copy */}

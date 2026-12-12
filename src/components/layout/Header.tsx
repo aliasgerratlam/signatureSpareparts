@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { Menu, Phone, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { nav, site } from "@/lib/content";
+import { FULL_MOTION } from "@/lib/motion";
 import { EnquiryButton } from "@/components/enquiry/EnquiryModal";
 import { Container } from "@/components/ui/primitives";
 import { Logo } from "./Logo";
@@ -37,7 +38,7 @@ export function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 ${onPhoto ? "on-dark" : ""} transition-[background-color,border-color,backdrop-filter] duration-500 ${
+      className={`fixed inset-x-0 top-0 z-50 ${onPhoto ? "on-dark" : ""} transition-[background-color,border-color,backdrop-filter] duration-300 motion-full:duration-500 ${
         scrolled && !open
           ? "border-b border-transparent bg-glacier/80 shadow-[0_8px_30px_-18px_rgba(17,31,162,0.25)] backdrop-blur-xl"
           : "border-b border-transparent"
@@ -45,7 +46,7 @@ export function Header() {
     >
       <Container className="flex h-[72px] items-center justify-between gap-6">
         <a href="#top" aria-label={`${site.name} — home`} className="relative z-10">
-          <Logo tone={onPhoto ? "light" : "dark"} className="transition-colors duration-500" />
+          <Logo tone={onPhoto ? "light" : "dark"} className="transition-colors duration-300 motion-full:duration-500" />
         </a>
 
         <nav aria-label="Primary" className="hidden lg:block">
@@ -61,7 +62,7 @@ export function Header() {
                   {item.label}
                   <span
                     aria-hidden
-                    className={`absolute inset-x-3.5 bottom-2.5 h-px origin-left scale-x-0 ${onPhoto ? "bg-cyan" : "bg-sky-deep"} transition-transform duration-500 ease-out-expo group-hover:scale-x-100`}
+                    className={`absolute inset-x-3.5 bottom-2.5 h-px origin-left scale-x-0 ${onPhoto ? "bg-cyan" : "bg-sky-deep"} transition-transform duration-200 ease-out-expo group-hover:scale-x-100 motion-full:duration-500`}
                   />
                 </a>
               </li>
@@ -113,7 +114,7 @@ export function Header() {
                   {nav.map((item, i) => (
                     <motion.li
                       key={item.href}
-                      initial={{ opacity: 0, y: 16 }}
+                      initial={FULL_MOTION ? { opacity: 0, y: 16 } : false}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.6, ease: EASE, delay: 0.05 + i * 0.05 }}
                     >

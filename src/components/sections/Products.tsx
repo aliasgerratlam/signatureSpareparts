@@ -31,14 +31,14 @@ function ProductTile({ p, className, large }: { p: ProductCategory; className: s
           fill
           quality={70}
           sizes={large ? "(min-width: 1024px) 56vw, 100vw" : "(min-width: 1024px) 34vw, (min-width: 768px) 50vw, 100vw"}
-          className="object-cover opacity-90 transition-[scale,opacity] duration-700 ease-[cubic-bezier(0.25,0.1,0.25,1)] group-hover:scale-110 group-hover:opacity-75 group-focus-visible:scale-110"
+          className="object-cover opacity-90 transition-[scale,opacity] duration-300 ease-[cubic-bezier(0.25,0.1,0.25,1)] group-hover:opacity-75 group-focus-visible:opacity-75 motion-full:duration-700 motion-full:group-hover:scale-110 motion-full:group-focus-visible:scale-110"
         />
         {/* legibility scrim */}
         <span aria-hidden className="absolute inset-0 bg-linear-to-t from-black/90 via-black/40 to-black/0" />
 
         <span className="absolute inset-x-0 top-0 flex items-start justify-between p-5 md:p-6">
           <span className="t-label rounded-[2px] bg-glacier/90 px-2 py-1 text-ink">{p.code}</span>
-          <span className="flex size-11 items-center justify-center rounded-full border border-white/40 bg-black/20 backdrop-blur transition-[background-color,border-color,rotate] duration-500 ease-out-expo group-hover:rotate-45 group-hover:border-glacier group-hover:bg-glacier group-hover:text-ink">
+          <span className="flex size-11 items-center justify-center rounded-full border border-white/40 bg-black/20 backdrop-blur transition-[background-color,border-color,rotate] duration-300 ease-out-expo group-hover:border-glacier group-hover:bg-glacier group-hover:text-ink motion-full:duration-500 motion-full:group-hover:rotate-45">
             <ArrowUpRight aria-hidden className="size-4" />
           </span>
         </span>

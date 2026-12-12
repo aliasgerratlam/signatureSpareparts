@@ -6,6 +6,7 @@ import { Plus } from "lucide-react";
 import { useState } from "react";
 import { services } from "@/lib/content";
 import { images } from "@/lib/images";
+import { FULL_MOTION } from "@/lib/motion";
 import { Reveal } from "@/components/ui/Reveal";
 import { Container, SectionLabel } from "@/components/ui/primitives";
 
@@ -59,15 +60,15 @@ export function Services() {
                         0{i + 1}
                       </span>
                       <span
-                        className={`font-display text-[1.7rem] leading-none font-semibold tracking-[-0.035em] transition-[color,transform] duration-500 ease-out-expo md:text-[2.6rem] lg:text-[3rem] ${
-                          isActive ? "translate-x-2 text-ink" : "text-ink/55 group-hover:text-ink/80"
+                        className={`font-display text-[1.7rem] leading-none font-semibold tracking-[-0.035em] transition-[color,transform] duration-300 ease-out-expo motion-full:duration-500 md:text-[2.6rem] lg:text-[3rem] ${
+                          isActive ? "text-ink motion-full:translate-x-2" : "text-ink/55 group-hover:text-ink/80"
                         }`}
                       >
                         {s.title}
                       </span>
                       <span
                         aria-hidden
-                        className={`flex size-11 items-center justify-center rounded-full border transition-all duration-500 ease-out-expo ${
+                        className={`flex size-11 items-center justify-center rounded-full border transition-all duration-300 ease-out-expo motion-full:duration-500 ${
                           isActive ? "rotate-45 border-ink bg-ink text-glacier" : "border-ink/20 text-ink"
                         }`}
                       >
@@ -77,7 +78,7 @@ export function Services() {
                   </h3>
                   <div
                     id={`service-panel-${i}`}
-                    className={`grid transition-[grid-template-rows] duration-700 ease-out-expo ${isActive ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
+                    className={`grid transition-[grid-template-rows] duration-300 ease-out-expo motion-full:duration-700 ${isActive ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
                   >
                     <div className="overflow-hidden">
                       <div className="grid gap-6 pb-8 pl-[3.5rem] md:pl-[5rem]">
@@ -101,10 +102,10 @@ export function Services() {
                 <AnimatePresence initial={false} mode="popLayout">
                   <motion.div
                     key={current.src}
-                    initial={{ opacity: 0, scale: 1.06 }}
+                    initial={FULL_MOTION ? { opacity: 0, scale: 1.06 } : { opacity: 0 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0 }}
-                    transition={{ duration: 0.8, ease: EASE }}
+                    transition={FULL_MOTION ? { duration: 0.8, ease: EASE } : { duration: 0.4, ease: "easeOut" }}
                     className="absolute inset-0"
                   >
                     <Image src={current.src} alt={current.alt} fill quality={70} sizes="30vw" className="object-cover" />
