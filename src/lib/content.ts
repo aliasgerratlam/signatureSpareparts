@@ -1,6 +1,6 @@
 /**
  * Single source of truth for site copy and business data.
- * Contact details are PLACEHOLDERS — replace before launch.
+ * Address, hours and social links are still PLACEHOLDERS — confirm before launch.
  */
 
 export const site = {
@@ -9,12 +9,14 @@ export const site = {
   city: "Muscat",
   description:
     "Genuine and quality-assured spare parts for JCB, Volvo and Bobcat machines, diesel engines and electrical systems — supplied from Muscat, Oman, with expert advice at the counter.",
-  phone: "+968 9000 0000",
-  phoneHref: "tel:+96890000000",
-  phoneAlt: "+968 9100 0000",
-  phoneAltHref: "tel:+96891000000",
-  whatsapp: "96890000000",
-  email: "sales@signaturespares.com",
+  phone: "+968 7796 5352",
+  phoneHref: "tel:+96877965352",
+  phoneAlt: "+968 7798 5352",
+  phoneAltHref: "tel:+96877985352",
+  whatsapp: "96877965352",
+  whatsappAlt: "96877985352",
+  email: "signature.spares.oman@gmail.com",
+  emailAlt: "signature.spares@gmail.com",
   address: ["Ghala Industrial Area", "Muscat, Sultanate of Oman"],
   hours: [
     { days: "Sat – Thu", time: "8:00 – 13:30 · 15:00 – 20:00" },
@@ -27,8 +29,8 @@ export const site = {
   ],
 } as const;
 
-export const whatsappLink = (text?: string) =>
-  `https://wa.me/${site.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
+export const whatsappLink = (text?: string, number: string = site.whatsapp) =>
+  `https://wa.me/${number}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
 
 export const nav = [
   { label: "About", href: "#about" },
