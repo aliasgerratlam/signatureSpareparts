@@ -1,5 +1,6 @@
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { WhatsAppChat } from "@/components/layout/WhatsAppChat";
 import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
 import { Products } from "@/components/sections/Products";
@@ -25,6 +26,7 @@ export default function Home() {
         <CTA />
       </main>
       <Footer />
+      <WhatsAppChat />
     </EnquiryProvider>
   );
 }

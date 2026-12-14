@@ -1,7 +1,7 @@
 import { ArrowUp } from "lucide-react";
-import { nav, site } from "@/lib/content";
+import { nav, site, whatsappLink } from "@/lib/content";
 import { Container, UnderlineLink } from "@/components/ui/primitives";
-import { socialIconFor } from "@/components/ui/SocialIcons";
+import { socialIconFor, WhatsAppIcon } from "@/components/ui/SocialIcons";
 import { Logo } from "./Logo";
 
 function Col({ title, children }: { title: string; children: React.ReactNode }) {
@@ -65,19 +65,31 @@ export function Footer() {
               ))}
             </address>
             <ul className="mt-4 space-y-1.5 text-[0.95rem]">
-              <li>
-                <UnderlineLink href={site.phoneHref} className="font-mono text-[0.88rem] text-ink">
-                  {site.phone}
-                </UnderlineLink>
-              </li>
-              <li>
-                <UnderlineLink href={site.phoneAltHref} className="font-mono text-[0.88rem] text-ink">
-                  {site.phoneAlt}
-                </UnderlineLink>
-              </li>
+              {[
+                { label: site.phone, whatsapp: site.whatsapp },
+                { label: site.phoneAlt, whatsapp: site.whatsappAlt },
+              ].map((p) => (
+                <li key={p.whatsapp}>
+                  <UnderlineLink
+                    href={whatsappLink(undefined, p.whatsapp)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-ink"
+                  >
+                    <WhatsAppIcon className="size-[18px] shrink-0" />
+                    <span className="font-mono text-[0.88rem]">{p.label}</span>
+                    <span className="sr-only"> — chat on WhatsApp (opens in new tab)</span>
+                  </UnderlineLink>
+                </li>
+              ))}
               <li>
                 <UnderlineLink href={`mailto:${site.email}`} className="text-ink">
                   {site.email}
+                </UnderlineLink>
+              </li>
+              <li>
+                <UnderlineLink href={`mailto:${site.emailAlt}`} className="text-ink">
+                  {site.emailAlt}
                 </UnderlineLink>
               </li>
             </ul>
@@ -92,11 +104,11 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col gap-4 py-6 text-xs text-steel md:flex-row md:items-center md:justify-between">
+        <div className="mt-16 flex flex-col gap-4 py-6 text-xs text-steel md:flex-row md:items-center md:justify-between md:pr-20 min-[1600px]:pr-0">
           <p>
             © {year} {site.name} L.L.C. All rights reserved.
           </p>
-          <a href="#top" className="inline-flex min-h-11 items-center gap-2 text-ink transition-colors hover:text-sky-deep">
+          <a href="#top" className="inline-flex self-start md:self-auto min-h-11 items-center gap-2 text-ink transition-colors hover:text-sky-deep">
             Back to top <ArrowUp aria-hidden className="size-3.5" />
           </a>
         </div>

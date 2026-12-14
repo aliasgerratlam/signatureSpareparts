@@ -319,11 +319,11 @@ export function Hero() {
           </button>
         ))}
 
-        {/* Corner controls: pause (all sizes) + arrows on small screens */}
+        {/* Corner controls: pause (all sizes) + arrows on small screens. right-24 clears the floating WhatsApp button. */}
         <div
           onPointerEnter={(e) => e.pointerType === "mouse" && setHovering(true)}
           onPointerLeave={() => setHovering(false)}
-          className="absolute bottom-6 right-5 z-20 flex items-center gap-2 sm:right-8 md:bottom-8 lg:right-6"
+          className="absolute bottom-6 right-24 z-20 flex items-center gap-2 md:bottom-8"
         >
           <button
             type="button"
