@@ -1,0 +1,20 @@
+/* Tailwind without its preflight: the taste-skill kit (public/assets/system.css) owns the base, the
+   tokens and the components. Tailwind's utilities carry the `tw:` prefix so they never collide with the
+   kit's own class names (unprefixed, Tailwind's `start-7` inset utility shifted every `.start-7` column). */
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme) prefix(tw);
+@import "tailwindcss/utilities.css" layer(utilities) prefix(tw);
+
+@theme inline {
+  --color-cream: var(--c-cream);
+  --color-lime: var(--c-lime);
+  --color-sky: var(--c-sky);
+  --color-navy: var(--c-navy);
+  --color-ink: var(--p-ink);
+  --color-muted: var(--p-muted);
+  --font-sans: var(--font-text);
+}
+
+/* Footer contact column: the long email addresses need the wider share below the desktop grid */
+@media (min-width: 640px) and (max-width: 1023px) { .footer .closing__links .footer__contact { grid-column: auto / span 6; } }
+@media (max-width: 639px) { .footer .closing__links .footer__contact { grid-column: 1 / -1; } }

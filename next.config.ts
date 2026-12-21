@@ -1,28 +1,9 @@
 import type { NextConfig } from "next";
 
+// Static export: the taste-skill checks run on the built page in out/ (CLAUDE.md, stage 4).
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
-  images: {
-    // Required allowlist in Next 16.
-    qualities: [70, 80],
-    formats: ["image/avif", "image/webp"],
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "images.unsplash.com",
-        pathname: "/photo-**",
-      },
-    ],
-  },
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
+  output: "export",
+  images: { unoptimized: true },
 };
 
 export default nextConfig;
